@@ -108,7 +108,7 @@ int cakismaKontrolEt(int doktorId, const char *tarih, const char *saat) {
             strcmp(randevular[i].tarih, tarih) == 0 &&
             strcmp(randevular[i].saat, saat) == 0 &&
             strcmp(randevular[i].durum, "AKTIF") == 0) {
-            return 1; // cakisma var
+            return 1; 
         }
     }
     return 0;
@@ -144,14 +144,14 @@ int randevuIptalEt(int randevuId) {
         if (randevular[i].randevuId == randevuId) {
             bulundu = 1;
             if (strcmp(randevular[i].durum, "IPTAL") == 0) {
-                return -2; // zaten iptal
+                return -2; 
             }
             strcpy(randevular[i].durum, "IPTAL");
             break;
         }
     }
 
-    if (!bulundu) return -1; // bulunamadi
+    if (!bulundu) return -1; 
     if (dosyaGuncelle(randevular, sayi)) return 1;
     return 0;
 }
