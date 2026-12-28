@@ -3,4 +3,4 @@
 
 void hello(void);
 
-#endif 
+#endif // HASTANE1_LIBRARY_H
