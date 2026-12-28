@@ -195,7 +195,7 @@ void secimIsle(int secim) {
         int hastaId, pSecim, doktorId;
         char tarih[12], saat[10];
 
-        // Asama 1: Hasta secimi
+        
         kayitlariListele(TIP_HASTA);
         printf("Randevu alinacak Hastanin ID'si: ");
         hastaId = secimAl();
@@ -204,7 +204,7 @@ void secimIsle(int secim) {
             return;
         }
 
-        // Poliklinik secimi
+        
         int pSayi = poliklinikleriGetir(poliklinikler, 20);
         if (pSayi == 0) {
             printf("Sistemde poliklinik bulunamadi.\n");
@@ -218,7 +218,6 @@ void secimIsle(int secim) {
             return;
         }
 
-        // Asama 2: Doktor secimi
         int dSayi = poliklinigeGoreDoktorGetir(poliklinikler[pSecim - 1], bolumDoktorlari, MAX_KAYIT);
         if (dSayi == 0) {
             printf("Bu poliklinikte doktor yoktur.\n");
@@ -236,7 +235,7 @@ void secimIsle(int secim) {
             return;
         }
 
-        // Asama 3: Tarih ve Saat
+        
         printf("Tarih (GG.AA.YYYY): ");
         fgets(tarih, sizeof(tarih), stdin);
         enterSil(tarih);
